@@ -1,6 +1,6 @@
 # iPhone Duo 規範
 
-iPhone Duo 摺疊手機的畫面尺寸、摺痕、安全區域與元件規格。除了下表列出的例外，數值取自 Apple 官方 Figma 套件「iOS and iPadOS 27 (Community)」。
+iPhone Duo 摺疊手機的畫面尺寸、摺痕、安全區域與元件規格。除了下表列出的例外，數值取自 Apple 官方 Figma 套件「iOS and iPadOS 27 (Community)」。完整出處見[參考來源](#參考來源)。
 
 **單位**：pt。位置一律從畫面左上角算起。
 
@@ -25,6 +25,7 @@ iPhone Duo 摺疊手機的畫面尺寸、摺痕、安全區域與元件規格。
 8. [Full Screen](#full-screen)
 9. [鍵盤](#鍵盤)
 10. [顏色](#顏色)
+11. [參考來源](#參考來源)
 
 ## 三種狀態
 
@@ -49,7 +50,7 @@ iPhone Duo 摺疊手機的畫面尺寸、摺痕、安全區域與元件規格。
 
 - **版面邊距**（Layout Margin）：內容與畫面邊緣的距離。
 - **安全區域**（Safe Area Inset）：從該側邊緣往內算，留給狀態列和導覽元件。
-- **保留區**（Reserved Region）：留給相機，不放內容。
+- **保留區**（Reserved Region）：留給相機，不放內容。依 [HIG](https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo)，外螢幕相機的保留區一直存在，內螢幕的只在相機啟用時出現。
 
 | 畫面 | 版面邊距 | 安全區域 | 保留區 |
 | --- | --- | --- | --- |
@@ -121,7 +122,7 @@ iPhone Duo 摺疊手機的畫面尺寸、摺痕、安全區域與元件規格。
 
 ## Sheet
 
-依 HIG，Sheet 是元件，高度（detent）是它的屬性。系統提供的高度只有 Large 和 Medium，Small 是自訂高度。
+依 [HIG](https://developer.apple.com/design/human-interface-guidelines/sheets)，Sheet 是元件，高度（detent）是它的屬性。系統提供的高度只有 Large 和 Medium，Small 是自訂高度。
 
 ### 共通規格
 
@@ -189,7 +190,7 @@ Large 和 Small 的邊距與安全區域，Figma 沒有另外提供。唯一例�
 
 ## Full Screen
 
-Full Screen 是另一種 modal 樣式，不是 Sheet 的高度。它直接取代整個畫面，尺寸與圓角同[畫面尺寸](#畫面尺寸)，沒有背景遮罩。半開時與展開的同方向畫面相同。
+依 [HIG](https://developer.apple.com/design/human-interface-guidelines/modality)，Full Screen 是另一種 modal 樣式，不是 Sheet 的高度。它直接取代整個畫面，尺寸與圓角同[畫面尺寸](#畫面尺寸)，沒有背景遮罩。半開時與展開的同方向畫面相同。
 
 | 畫面 | 導覽元件 |
 | --- | --- |
@@ -231,9 +232,9 @@ Full Screen 是另一種 modal 樣式，不是 Sheet 的高度。它直接取代
 
 ### 分割鍵盤（推測）
 
-> Figma 和 HIG 都沒有半開鍵盤的規格。以下依 TapSmart、KeyboardKit 等報導「半開橫拿時，鍵盤沿摺痕分成左右兩半」推測，尺寸由展開橫式的鍵盤換算，正式設計前請再確認。
+> Figma 和 HIG 都沒有半開鍵盤的規格。以下依 [TapSmart](https://www.tapsmart.com/tips-and-tricks/iphone-duo-half-fold/)、[KeyboardKit](https://keyboardkit.com/blog/2026/10/14/ios-keyboard-extensions-can-t-detect-the-iphone-duo-fold) 等報導「半開橫拿時，鍵盤沿摺痕分成左右兩半」推測，尺寸由展開橫式的鍵盤換算，正式設計前請再確認。
 
-只用於半開橫式。
+只用於半開橫式。怎麼觸發分割，報導說法不一：TapSmart 說摺一半就會分開，[MacRumors](https://www.macrumors.com/how-to/iphone-duo-split-keyboard-landscape-mode/) 說要在展開橫式時手動切換。
 
 | 項目 | 數值 |
 | --- | --- |
@@ -261,3 +262,65 @@ Full Screen 是另一種 modal 樣式，不是 Sheet 的高度。它直接取代
 | 鍵盤背景 | — | `#e6e9ed` | `#232325` |
 | 按鍵（疊色後的結果） | — | `#ffffff` | `#5a5a5e` |
 | 搜尋欄提示文字 | Labels - Vibrant/Tertiary | `#bfbfbf` | `#6c6c70` |
+
+## 參考來源
+
+### 官方 Figma
+
+套件：[iOS and iPadOS 27 (Community)](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12892-60611)，Apple 官方 iOS 27 設計套件。Apple 的設計資源都列在 [Apple Design Resources](https://developer.apple.com/design/resources/)。
+
+> 以下連結指向本規範使用的套件檔案，要有該檔案的權限才打得開。打不開時，可以在自己的套件裡用同樣的名稱搜尋。
+
+**Layout Guides 頁**：畫面尺寸、邊距、安全區域、保留區、摺痕、狀態列、導覽元件，以及 Sheet 的邊距與安全區域。
+
+| 畫面 | 標準畫面 | Sheet 版面 |
+| --- | --- | --- |
+| 闔上直式 | [Standard/Outer - Portrait](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12892-62244) | [Sheets/Outer - Portrait](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12892-62240) |
+| 闔上橫式 | [Standard/Outer - Landscape](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12892-62245) | [Sheets/Outer - Landscape](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12892-62241) |
+| 展開直式 | [Standard/Inner - Portrait](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12892-62246) | [Sheets/Inner - Portrait](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12892-62242) |
+| 展開橫式 | [Standard/Inner - Landscape](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12892-62247) | [Sheets/Inner - Landscape](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12892-62243) |
+| 半開直式 | [Standard/Inner - Portrait - Folded](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=13035-1050) | [Sheets/Inner - Portrait - Folded](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=13035-1403) |
+| 半開橫式 | [Standard/Inner - Landscape - Folded](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=13035-902) | [Sheets/Inner - Landscape - Folded](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=13035-1548) |
+
+**Examples/Sheets (Modals)**：Sheet 三種高度與 Full Screen。Figma 沒有半開直式。
+
+| 畫面 | Full Screen | Large | Medium | Small |
+| --- | --- | --- | --- | --- |
+| 闔上直式 | [Full Screen](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12886-17617) | [Large Detent](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12886-17623) | [Medium Detent](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12886-17629) | [Small Detent](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12886-24798) |
+| 闔上橫式 | [Full Screen](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12886-23656) | [Large Detent](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12886-23660) | [Medium Detent](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12886-23664) | [Small Detent](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12886-24802) |
+| 展開直式 | [Full Screen](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12886-23920) | [Large Detent](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12886-23924) | [Medium Detent](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12886-23928) | [Small Detent](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12886-24794) |
+| 展開橫式 | [Full Screen](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12886-24184) | [Large Detent](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12886-24188) | [Medium Detent](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12886-24192) | [Small Detent](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12886-24806) |
+| 半開橫式 | [Full Screen](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12886-24448) | [Large Detent](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12886-24452) | [Medium Detent](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12886-24456) | [Small Detent](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12886-24810) |
+
+**Examples/Keyboard**：鍵盤與配件列。Figma 沒有半開。
+
+| 畫面 | 大寫 | 小寫 | 數字 | 符號 |
+| --- | --- | --- | --- | --- |
+| 闔上直式 | [Uppercase](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12891-50125) | [Lowercase](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12892-52164) | [Numeric](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12892-53697) | [Punctuation](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12892-53710) |
+| 闔上橫式 | [Uppercase](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12891-50113) | [Lowercase](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12892-52153) | [Numeric](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12892-53675) | [Punctuation](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12892-53686) |
+| 展開直式 | [Uppercase](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12891-50109) | [Lowercase](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12892-52147) | [Numeric](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12892-53663) | [Punctuation](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12892-53669) |
+| 展開橫式 | [Uppercase](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12891-50099) | [Lowercase](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12892-52136) | [Numeric](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12892-53641) | [Punctuation](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12892-53652) |
+
+### Apple 官方文件
+
+| 文件 | 參考的內容 |
+| --- | --- |
+| [Designing for iPhone Duo](https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo)（HIG） | 雙螢幕、側欄、保留區、半開時的摺痕區 |
+| [Sheets](https://developer.apple.com/design/human-interface-guidelines/sheets)（HIG） | 高度（detent）的分類、拉桿 |
+| [Modality](https://developer.apple.com/design/human-interface-guidelines/modality)（HIG） | Full Screen 屬於 modal 樣式 |
+| [Virtual keyboards](https://developer.apple.com/design/human-interface-guidelines/virtual-keyboards)（HIG） | 鍵盤的一般原則，沒有半開的規格 |
+| [Preparing your app for iPhone Duo](https://developer.apple.com/documentation/technologyoverviews/preparing-your-app-for-iphone-duo) | 開發文件，版面要避開摺痕區 |
+| [A Summary of the iPhone Duo Group Lab](https://developer.apple.com/forums/thread/847644) | 開發者論壇，鍵盤出現時的版面調整 |
+
+這些文件提供的是分類和原則。本規範的尺寸數值來自 Figma，不是來自這些文件。
+
+### 非官方報導
+
+只用於[分割鍵盤](#分割鍵盤推測)的推測。這些報導都沒有提供尺寸。
+
+| 來源 | 內容 |
+| --- | --- |
+| [TapSmart](https://www.tapsmart.com/tips-and-tricks/iphone-duo-half-fold/) | 半開橫拿時，鍵盤分成左右兩半 |
+| [KeyboardKit](https://keyboardkit.com/blog/2026/10/14/ios-keyboard-extensions-can-t-detect-the-iphone-duo-fold) | 系統鍵盤半開時會沿摺痕分開（以模擬器測試） |
+| [MacRumors](https://www.macrumors.com/how-to/iphone-duo-split-keyboard-landscape-mode/) | 展開橫式時，可以手動切換成分割鍵盤 |
+| [iDevice](https://idevice.com/the-iphone-duo-splits-its-keyboard-under-both-thumbs) | 展開橫拿時，可以把鍵盤分成兩半（轉述） |
