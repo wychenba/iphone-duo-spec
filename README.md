@@ -11,7 +11,7 @@ iPhone Duo 摺疊手機的畫面尺寸、摺痕、安全區域與元件規格。
 | [內距 padding-top](#內距自訂) | 自訂規則 |
 | [分割鍵盤](#分割鍵盤推測) | 依公開報導推測 |
 | [深色色值](#顏色) | 參考值，Figma 只提供淺色 |
-| 半開直式的 Large 與 Small Sheet、Full Screen，以及半開的一般鍵盤 | Figma 沒有範例，沿用展開的同方向畫面 |
+| 半開直式的 Large 與 Small Sheet、Alert、Full Screen，以及半開的一般鍵盤 | Figma 沒有範例，沿用展開的同方向畫面 |
 
 ## 目錄
 
@@ -22,10 +22,11 @@ iPhone Duo 摺疊手機的畫面尺寸、摺痕、安全區域與元件規格。
 5. [狀態列](#狀態列)
 6. [導覽元件](#導覽元件)
 7. [Sheet](#sheet)
-8. [Full Screen](#full-screen)
-9. [鍵盤](#鍵盤)
-10. [顏色](#顏色)
-11. [參考來源](#參考來源)
+8. [Alert](#alert)
+9. [Full Screen](#full-screen)
+10. [鍵盤](#鍵盤)
+11. [顏色](#顏色)
+12. [參考來源](#參考來源)
 
 ## 三種狀態
 
@@ -188,6 +189,44 @@ Large 和 Small 的邊距與安全區域，Figma 沒有另外提供。唯一例�
 
 半開橫式的 Small 在 Figma 中置中擺放，會跨過摺痕；Large 和 Medium 則在左半邊，右緣在 x 476，剛好到摺痕中心（x 475.5）。
 
+## Alert
+
+依 [HIG](https://developer.apple.com/design/human-interface-guidelines/alerts)，Alert 是 modal，用來告知需要立刻處理的重要資訊。內容包含標題、可省略的訊息，以及最多三個按鈕，也可以加入輸入欄。以下是 Figma 範例的組合：標題、訊息、兩個輸入欄、兩個按鈕。
+
+### 位置
+
+所有畫面的尺寸都是 320 × 307。高度會隨內容改變，例如沒有輸入欄時會變矮。
+
+| 畫面 | 位置 | 距畫面下緣 | 對齊方式 |
+| --- | --- | --- | --- |
+| 闔上直式 | x 31 · y 186 | 185 | 內容區置中（不含側欄 84） |
+| 闔上橫式 | x 179 · y 80 | 79 | 畫面置中 |
+| 展開直式 | x 175 · y 322 | 322 | 畫面置中 |
+| 展開橫式 | x 316 · y 181 | 181 | 畫面置中 |
+| 半開直式 | x 175 · y 322 | 322 | 沿用展開直式（見下方說明） |
+| 半開橫式 | x 77 · y 181 | 181 | 左半邊置中，避開摺痕 |
+
+> Figma 沒有半開直式的 Alert。沿用展開直式的位置會壓在摺痕上，而 [HIG](https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo) 說 Alert 會自動避開摺痕，但沒有提供位置。這一列不是官方數值，正式設計前請再確認。
+
+### 元件規格
+
+| 項目 | 規格 |
+| --- | --- |
+| 圓角 | 四角 34 |
+| 內距 | 14 |
+| 背景 | Liquid Glass，白 70% 加灰 `#bfbfbf` 10%，陰影 0 8 48（黑 25%） |
+| 背景遮罩 | `#29293a`，不透明度 23%（Overlay - Alerts） |
+| 標題 | SF Pro Semibold 17，行高 22 |
+| 訊息 | SF Pro Regular 17，行高 22，與標題間距 10 |
+| 標題與訊息區 | 內距 上 8 · 左右 8 · 下 24 |
+| 輸入欄 | 292 × 104（兩列，每列 52）· 圓角 26 · 左右內距 16 |
+| 輸入欄文字 | SF Pro Medium 17，行高 20 |
+| 輸入欄與按鈕間距 | 19 |
+| 按鈕 | 142 × 48 · 膠囊 · 間距 8 |
+| 按鈕文字 | SF Pro Semibold 17，行高 22 |
+
+按鈕並排時，預設按鈕放在右側（trailing），Cancel 放在左側（leading）。
+
 ## Full Screen
 
 依 [HIG](https://developer.apple.com/design/human-interface-guidelines/modality)，Full Screen 是另一種 modal 樣式，不是 Sheet 的高度。它直接取代整個畫面，尺寸與圓角同[畫面尺寸](#畫面尺寸)，沒有背景遮罩。半開時與展開的同方向畫面相同。
@@ -248,7 +287,7 @@ Large 和 Small 的邊距與安全區域，Figma 沒有另外提供。唯一例�
 
 ## 顏色
 
-淺色為 Figma 數值。深色是參考值，不是 Figma 提供的，其中鍵盤、Sheet 等部分為估計。
+淺色為 Figma 數值。深色是參考值，不是 Figma 提供的，其中鍵盤、Sheet、Alert 等部分為估計。
 
 | 用途 | Figma 名稱 | 淺色 | 深色（參考） |
 | --- | --- | --- | --- |
@@ -262,6 +301,10 @@ Large 和 Small 的邊距與安全區域，Figma 沒有另外提供。唯一例�
 | 鍵盤背景 | — | `#e6e9ed` | `#232325` |
 | 按鍵（疊色後的結果） | — | `#ffffff` | `#5a5a5e` |
 | 搜尋欄提示文字 | Labels - Vibrant/Tertiary | `#bfbfbf` | `#6c6c70` |
+| Alert 背景遮罩 | Overlay - Alerts | `#29293a` 23% | 黑 48% |
+| Alert 輸入欄、Cancel 按鈕 | Fills/Secondary | `#787880` 16% | `#787880` 32% |
+| Alert 輸入欄提示文字 | Labels/Tertiary | `#3c3c43` 30% | `#ebebf5` 30% |
+| Alert 預設按鈕 | Accents/Blue | `#0088ff` | `#0091ff` |
 
 ## 參考來源
 
@@ -292,6 +335,16 @@ Large 和 Small 的邊距與安全區域，Figma 沒有另外提供。唯一例�
 | 展開橫式 | [Full Screen](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12886-24184) | [Large Detent](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12886-24188) | [Medium Detent](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12886-24192) | [Small Detent](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12886-24806) |
 | 半開橫式 | [Full Screen](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12886-24448) | [Large Detent](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12886-24452) | [Medium Detent](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12886-24456) | [Small Detent](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12886-24810) |
 
+**Examples/Alerts**：Alert。Figma 沒有半開直式。
+
+| 畫面 | Alert |
+| --- | --- |
+| 闔上直式 | [Outer, Portrait](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12956-23042) |
+| 闔上橫式 | [Outer, Landscape](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12956-22971) |
+| 展開直式 | [Inner, Portrait](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12956-22909) |
+| 展開橫式 | [Inner, Landscape](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12956-22870) |
+| 半開橫式 | [Inner (Folded), Landscape](https://www.figma.com/design/2UKcrKa9IvW1BPt6xXiyA1/iOS-and-iPadOS-27--Community-?node-id=12956-22813) |
+
 **Examples/Keyboard**：鍵盤與配件列。Figma 沒有半開。
 
 | 畫面 | 大寫 | 小寫 | 數字 | 符號 |
@@ -308,6 +361,7 @@ Large 和 Small 的邊距與安全區域，Figma 沒有另外提供。唯一例�
 | [Designing for iPhone Duo](https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo)（HIG） | 雙螢幕、側欄、保留區、半開時的摺痕區 |
 | [Sheets](https://developer.apple.com/design/human-interface-guidelines/sheets)（HIG） | 高度（detent）的分類、拉桿 |
 | [Modality](https://developer.apple.com/design/human-interface-guidelines/modality)（HIG） | Full Screen 屬於 modal 樣式 |
+| [Alerts](https://developer.apple.com/design/human-interface-guidelines/alerts)（HIG） | Alert 的用途、內容與按鈕位置 |
 | [Virtual keyboards](https://developer.apple.com/design/human-interface-guidelines/virtual-keyboards)（HIG） | 鍵盤的一般原則，沒有半開的規格 |
 | [Preparing your app for iPhone Duo](https://developer.apple.com/documentation/technologyoverviews/preparing-your-app-for-iphone-duo) | 開發文件，版面要避開摺痕區 |
 | [A Summary of the iPhone Duo Group Lab](https://developer.apple.com/forums/thread/847644) | 開發者論壇，鍵盤出現時的版面調整 |
